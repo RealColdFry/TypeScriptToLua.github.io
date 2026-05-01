@@ -1,0 +1,24 @@
+---
+---
+
+<div class="side-by-side">
+    <slot />
+</div>
+
+<style>
+    .side-by-side {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .side-by-side > * {
+        flex: 1 1 auto;
+        overflow: auto;
+        min-width: 0;
+    }
+    @media screen and (max-width: 996px) {
+        .side-by-side {
+            flex-flow: column;
+        }
+    }
+</style>

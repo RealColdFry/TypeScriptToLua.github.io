@@ -2,7 +2,7 @@
 title: Language Extensions
 ---
 
-import { SideBySide } from "@site/src/components/SideBySide";
+import SideBySide from "../../../components/docs/SideBySide.astro";
 
 TypeScriptToLua provides several extensions to the TypeScript language in the form of types and helper functions. To use these language extensions, add the types to your `tsconfig.json`:
 
@@ -69,7 +69,7 @@ Example:
 
 <SideBySide>
 
-<!-- prettier-ignore -->
+{/* prettier-ignore */}
 ```ts title=input.ts
 for (const i of $range(1, 5)) {}
 for (const i of $range(1, 10, 2)) {}

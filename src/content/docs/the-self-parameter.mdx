@@ -2,7 +2,7 @@
 title: The Self Parameter
 ---
 
-import { SideBySide } from "@site/src/components/SideBySide";
+import SideBySide from "../../components/docs/SideBySide.astro";
 
 ## Why is it there by default
 
@@ -70,7 +70,7 @@ Common Lua libraries use callback functions that don't have a `self` parameter s
 
 <SideBySide>
 
-<!-- prettier-ignore -->
+{/* prettier-ignore */}
 ```typescript title=input.ts
 type Callback = (
   this: void,
