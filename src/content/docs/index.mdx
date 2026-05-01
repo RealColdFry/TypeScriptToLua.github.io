@@ -1,0 +1,65 @@
+---
+title: TypeScriptToLua
+description: TypeScriptToLua (TSTL) is a transpiler that translates TypeScript code to Lua, letting you keep TypeScript's type system and tooling while targeting any Lua environment.
+template: splash
+hero:
+    title: Write Lua with TypeScript
+    tagline: TypeScriptToLua (TSTL) is a transpiler that translates TypeScript to Lua, so you can use TypeScript's type system and tooling in any Lua environment.
+    image:
+        file: ../../assets/logo.png
+    actions:
+        - text: Get Started
+          link: /getting-started/
+          icon: right-arrow
+        - text: Playground
+          link: /play/
+          variant: secondary
+        - text: GitHub
+          link: https://github.com/TypeScriptToLua/TypeScriptToLua
+          icon: external
+          variant: minimal
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+<CardGrid>
+    <Card title="Declare and use existing APIs">
+        Useful in any environment where Lua code is accepted, with the option of declaring types for any existing API
+        using TypeScript declaration files.
+    </Card>
+    <Card title="Type Safety">
+        Static types ease the mental burden of writing programs by tracking information you would otherwise have to
+        track yourself. Types serve as documentation and a check that the terms you write make sense.
+    </Card>
+    <Card title="IDE Support">
+        Types enable Lua developers to use highly-productive tools and practices like static checking and refactoring.
+        TypeScript extensions are available for many editors.
+    </Card>
+</CardGrid>
+
+## Example
+
+```ts
+// Give points to all friends around the target position
+function onAbilityCast(caster: Unit, targetPos: Vector) {
+    const units = findUnitsInRadius(targetPos, 500);
+    const friends = units.filter((unit) => caster.isFriend(unit));
+    for (const friend of friends) {
+        friend.givePoints(50);
+    }
+}
+```
+
+```lua
+-- Give points to all friends around the target position
+function onAbilityCast(caster, targetPos)
+    local units = findUnitsInRadius(targetPos, 500)
+    local friends = __TS__ArrayFilter(
+        units,
+        function(____, unit) return caster:isFriend(unit) end
+    )
+    for ____, friend in ipairs(friends) do
+        friend:givePoints(50)
+    end
+end
+```

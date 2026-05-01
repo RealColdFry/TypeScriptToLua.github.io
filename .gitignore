@@ -1,5 +1,4 @@
 node_modules
-.docusaurus
-/build
+dist/
+.astro/
 .DS_Store
-static/cdn.tsWorker.js

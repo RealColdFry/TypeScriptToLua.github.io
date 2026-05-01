@@ -1,63 +1,45 @@
 {
+    "name": "typescripttolua.github.io",
     "private": true,
+    "type": "module",
     "scripts": {
-        "start": "docusaurus start",
-        "build": "docusaurus build",
-        "lint": "npm run lint:prettier",
-        "lint:prettier": "prettier --check .",
-        "fix:prettier": "prettier --write .",
-        "dependencies": "npm run fetch-playground-tsworker",
-        "fetch-playground-tsworker": "node fetch-tsworker.mjs"
+        "dev": "astro dev",
+        "start": "astro dev",
+        "build": "astro build",
+        "preview": "astro preview",
+        "astro": "astro",
+        "lint": "prettier --check .",
+        "fix:prettier": "prettier --write ."
     },
     "prettier": {
         "printWidth": 120,
         "trailingComma": "all"
     },
     "dependencies": {
-        "@monaco-editor/react": "^4.6.0",
-        "@types/d3": "^5.16.3",
-        "@types/lz-string": "^1.3.34",
-        "@types/react": "^17.0.11",
-        "@types/react-dom": "^16.9.13",
-        "@types/react-json-tree": "^0.6.11",
-        "@types/webpack-env": "^1.16.0",
-        "assert": "^2.0.0",
-        "browserify-zlib": "^0.2.0",
-        "buffer": "^6.0.3",
-        "clsx": "^1.1.1",
-        "d3": "^6.2.0",
+        "@astrojs/check": "^0.9.8",
+        "@astrojs/react": "^5.0.3",
+        "@astrojs/starlight": "^0.38.3",
+        "@monaco-editor/react": "^4.7.0",
+        "@types/react": "^19.2.14",
+        "@types/react-dom": "^19.2.3",
+        "@typescript-to-lua/language-extensions": "^1.19.0",
+        "astro": "^6.1.8",
         "fengari-web": "^0.1.4",
         "lua-types": "^2.14.1",
-        "lz-string": "^1.4.4",
+        "lz-string": "^1.5.0",
         "monaco-editor": "^0.50.0",
         "path-browserify": "^1.0.1",
-        "process": "^0.11.10",
-        "react": "^17.0.2",
-        "react-dom": "^17.0.2",
-        "react-json-tree": "^0.17.0",
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0",
+        "react-json-tree": "^0.20.0",
+        "sharp": "^0.34.2",
         "stream-browserify": "^3.0.0",
-        "typescript-to-lua": "^1.36.0"
+        "typescript": "6.0.2",
+        "typescript-to-lua": "^1.36.0",
+        "vite-plugin-node-polyfills": "^0.24.0"
     },
     "devDependencies": {
-        "@ark120202/typescript-config": "^2.2.0",
-        "@docusaurus/core": "^2.1.0",
-        "@docusaurus/preset-classic": "^2.1.0",
-        "@types/node": "^14.14.2",
-        "docusaurus-plugin-sass": "^0.2.5",
-        "file-loader": "^6.2.0",
-        "fork-ts-checker-webpack-plugin": "^6.5.3",
-        "node-fetch": "^3.2.10",
-        "null-loader": "^4.0.1",
-        "prettier": "^2.7.1",
-        "raw-loader": "^4.0.2",
-        "sass": "^1.77.6",
-        "sass-loader": "^13.3.3",
-        "typescript": "6.0.2",
-        "worker-loader": "^3.0.8"
-    },
-    "browserslist": [
-        "last 1 chrome version",
-        "last 1 firefox version",
-        "last 1 safari version"
-    ]
+        "@types/lz-string": "^1.5.0",
+        "prettier": "^3.8.3"
+    }
 }

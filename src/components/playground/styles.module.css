@@ -1,0 +1,151 @@
+.root {
+    --pg-navbar-height: 50px;
+    --pg-output-height: 180px;
+    --pg-accent: var(--sl-color-hairline);
+    --pg-bg: var(--sl-color-bg);
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - var(--sl-nav-height));
+    background-color: var(--pg-bg);
+}
+
+.navbar {
+    border-bottom: 1px solid var(--pg-accent);
+    width: 100%;
+    height: var(--pg-navbar-height);
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-shrink: 0;
+}
+
+.navbarVersions {
+    line-height: 1.25;
+    font-size: 14px;
+    font-family: monospace;
+}
+
+.navBarPanelSelection {
+    display: none;
+    margin-left: auto;
+    padding-right: 12px;
+}
+
+.playgroundTarget {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.content {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 0;
+}
+
+.contentPane {
+    height: 100%;
+    width: 50%;
+    display: flex;
+    flex-flow: column;
+    position: relative;
+    background-color: var(--pg-bg);
+}
+
+.outputEditor {
+    height: calc(100% - var(--pg-output-height));
+    position: relative;
+}
+
+.outputControls {
+    position: absolute;
+    top: 1em;
+    right: 2em;
+    display: flex;
+    flex-flow: column;
+    gap: 5px;
+    z-index: 5;
+}
+
+.button {
+    background: var(--sl-color-bg);
+    color: var(--sl-color-text);
+    border: 1px solid var(--sl-color-text-accent);
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+.button:hover {
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-bg);
+}
+.buttonActive {
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-bg);
+}
+
+.luaOutput {
+    border-top: 1px solid var(--pg-accent);
+    height: var(--pg-output-height);
+    font-family: Menlo, Monaco, "Lucida Console", "Courier New", monospace;
+    display: flex;
+}
+
+.luaOutputLineNumbers {
+    width: 40px;
+    height: 100%;
+    border-right: 1px solid var(--pg-accent);
+    padding: 6px 10px;
+    color: var(--sl-color-text-accent);
+}
+
+.luaOutputTerminal {
+    width: 100%;
+    overflow-y: auto;
+}
+
+.luaOutputTerminalRow {
+    border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+    padding: 6px 10px 6px 30px;
+    box-sizing: border-box;
+    font-family: Menlo, monospace;
+    font-size: 13px;
+    white-space: pre-wrap;
+}
+
+.luaOutputTerminalError {
+    color: rgb(254, 127, 127);
+    background-color: rgb(40, 0, 0);
+    border-top: 1px solid rgb(91, 0, 0);
+    border-bottom: 1px solid rgb(91, 0, 0);
+}
+
+.luaOutputTerminalWarning {
+    color: rgb(254, 188, 127);
+    background-color: rgb(53, 49, 0);
+    border-top: 1px solid rgb(85, 83, 0);
+    border-bottom: 1px solid rgb(91, 62, 0);
+}
+
+@media only screen and (max-width: 996px) {
+    .content {
+        flex-flow: column;
+    }
+    .navBarPanelSelection {
+        display: flex;
+        gap: 6px;
+    }
+    .contentPane {
+        width: 100%;
+    }
+    .contentPaneHiddenMobile {
+        display: none;
+    }
+}

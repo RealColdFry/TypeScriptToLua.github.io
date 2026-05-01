@@ -1,0 +1,49 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Playground from "../components/playground/Playground.tsx";
+---
+
+<StarlightPage
+    frontmatter={{
+        title: "Playground",
+        description: "Try and share TypeScriptToLua in the online editor.",
+        template: "splash",
+        pagefind: false,
+        prev: false,
+        next: false,
+    }}
+>
+    <div class="not-content">
+        <Playground client:only="react" />
+    </div>
+</StarlightPage>
+
+<style>
+    :global(.content-panel) {
+        padding: 0;
+    }
+    :global(.content-panel:nth-of-type(1)) {
+        display: none;
+    }
+    :global(.sl-container) {
+        margin: 0;
+        max-width: none;
+    }
+    :global(.sl-container footer) {
+        display: none;
+    }
+    :global(.main-pane main) {
+        padding: 0;
+        overflow: hidden;
+    }
+    :global(.main-pane) {
+        overflow: hidden;
+        z-index: calc(var(--sl-z-index-navbar) + 1);
+    }
+    :global(header.header) {
+        flex-shrink: 0;
+    }
+    .not-content {
+        height: calc(100dvh - var(--sl-nav-height));
+    }
+</style>
